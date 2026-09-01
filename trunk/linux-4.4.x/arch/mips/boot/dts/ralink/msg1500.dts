@@ -6,11 +6,11 @@
 #include "mt7621-pinctrl-default-gpio.dtsi"
 
 / {
-	compatible = "mediatek,mt7621-soc";
-	model = "Raisecom MSG1500";
+	compatible = "raisecom,msg1500-x-00", "mediatek,mt7621-soc";
+	model = "Raisecom MSG1500 X.00";
 
 	chosen {
-		bootargs = "console=ttyS0,115200";
+		bootargs = "console=ttyS0,57600";
 	};
 
 	leds {
@@ -43,8 +43,20 @@
 
 		reset {
 			label = "reset";
-			gpios = <&gpio0 18 GPIO_ACTIVE_LOW>;
+			gpios = <&gpio0 15 GPIO_ACTIVE_LOW>;
 			linux,code = <KEY_RESTART>;
+		};
+
+		wps {
+			label = "wps";
+			gpios = <&gpio0 18 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WPS_BUTTON>;
+		};
+
+		fn1 { /* wlan */
+			label = "fn1";
+			gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_FN_1>;
 		};
 	};
 	
@@ -87,12 +99,12 @@
 			
 			partition@1980000 {
 				label = "Storage";
-				reg = <0x1980000 0x400000>; /* 4096K */
+				reg = <0x1980000 0x1100000>; /* 17M */
 			};
 
-			partition@1d80000 {
+			partition@2a80000 {
 				label = "RWFS";
-				reg = <0x1d80000 0x6200000>;
+				reg = <0x2a80000 0x5500000>;
 			};
 
 			partition@all {

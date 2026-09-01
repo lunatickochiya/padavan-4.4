@@ -1,0 +1,5 @@
+config ASUS_NVRAM_MTD_OFFSET
+	hex "NVRAM offset in Config partition"
+	default 0x0
+	help
+	  Byte offset of the NVRAM data area inside the Config partition.

@@ -21,6 +21,9 @@ $(eval $(call BuildPackage,scripts))
 romfs:
 	fakeroot ./makedevlinks $(ROMFSDIR)
 	$(CP) $(PKG_BUILD_DIR)/files/* $(ROMFSDIR)/
+ifeq ($(CONFIG_FIRMWARE_PRODUCT_ID),MSG1500)
+	sed -i -e 's/size_tmp="24M"/size_tmp="120M"/' -e 's/size_etc="6M"/size_etc="17M"/' $(ROMFSDIR)/sbin/dev_init.sh
+endif
 ifneq ($(STORAGE_ENABLED),y)
 	rm -f $(ROMFSDIR)/sbin/automount.sh
 endif
