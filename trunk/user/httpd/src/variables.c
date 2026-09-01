@@ -701,6 +701,7 @@
 			{"vpns_ov_atls", "", NULL, EVM_REAPPLY_VPNSVR},
 			{"vpns_ov_tcv2", "", NULL, EVM_REAPPLY_VPNSVR},
 			{"vpns_ov_rdgw", "", NULL, EVM_REAPPLY_VPNSVR},
+			{"vpns_ov_custom", "", NULL, EVM_RESTART_VPNSVR},
 			{"vpnc_ov_mode", "", NULL, EVM_RESTART_VPNCLI},
 			{"vpnc_ov_cnat", "", NULL, EVM_RESTART_VPNCLI},
 			{"vpnc_ov_prot", "", NULL, EVM_RESTART_VPNCLI},
@@ -713,6 +714,7 @@
 			{"vpnc_ov_atls", "", NULL, EVM_RESTART_VPNCLI},
 			{"ovpnsvr.ca.crt", "File", NULL, EVM_REAPPLY_VPNSVR|EVM_BLOCK_UNSAFE},
 			{"ovpnsvr.server.conf", "File", NULL, EVM_REAPPLY_VPNSVR},
+			{"ovpnsvr.server.ovpn", "File", NULL, EVM_RESTART_VPNSVR|EVM_BLOCK_UNSAFE},
 			{"ovpnsvr.server.crt", "File", NULL, EVM_REAPPLY_VPNSVR|EVM_BLOCK_UNSAFE},
 			{"ovpnsvr.server.key", "File", NULL, EVM_REAPPLY_VPNSVR|EVM_BLOCK_UNSAFE},
 			{"ovpnsvr.dh1024.pem", "File", NULL, EVM_REAPPLY_VPNSVR|EVM_BLOCK_UNSAFE},
@@ -1482,4 +1484,3 @@
 		{EVM_RESTART_FIREWALL,		EVT_RESTART_FIREWALL,		RCN_RESTART_FIREWALL,	0},
 		{0,0,0,0}
 	};
-

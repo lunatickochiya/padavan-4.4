@@ -1,0 +1,34 @@
+diff --git a/Makefile.am b/Makefile.am
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -58 +58 @@
+-SUBDIRS = distro include src sample doc tests
++SUBDIRS = distro include src
+diff --git a/configure.ac b/configure.ac
+--- a/configure.ac
++++ b/configure.ac
+@@ -767,2 +767,2 @@
+-				  [],
+-				  [AC_MSG_ERROR([libcap-ng package not found. Is the development package and pkg-config ${pkg_config_found} installed?])]
++				  [have_libcapng="yes"],
++				  [have_libcapng="no"]
+@@ -770 +770,2 @@
+-		AC_CHECK_HEADER([sys/prctl.h],,[AC_MSG_ERROR([sys/prctl.h not found!])])
++		if test "${have_libcapng}" = "yes"; then
++			AC_CHECK_HEADER([sys/prctl.h],,[AC_MSG_ERROR([sys/prctl.h not found!])])
+@@ -772,3 +773,4 @@
+-		OPTIONAL_LIBCAPNG_CFLAGS="${LIBCAPNG_CFLAGS}"
+-		OPTIONAL_LIBCAPNG_LIBS="${LIBCAPNG_LIBS}"
+-		AC_DEFINE(HAVE_LIBCAPNG, 1, [Enable libcap-ng support])
++			OPTIONAL_LIBCAPNG_CFLAGS="${LIBCAPNG_CFLAGS}"
++			OPTIONAL_LIBCAPNG_LIBS="${LIBCAPNG_LIBS}"
++			AC_DEFINE(HAVE_LIBCAPNG, 1, [Enable libcap-ng support])
++		fi
+diff --git a/src/openvpn/syshead.h b/src/openvpn/syshead.h
+--- a/src/openvpn/syshead.h
++++ b/src/openvpn/syshead.h
+@@ -28,0 +29,4 @@
++#ifndef static_assert
++#define static_assert _Static_assert
++#endif
++
