@@ -88,6 +88,9 @@ ifeq ($(CONFIG_FIRMWARE_INCLUDE_MINIDLNA),y)
 LIBS_INCLUDE_LIBICONV=y
 LIBS_INCLUDE_MEDIA=y
 endif
+ifeq ($(CONFIG_FIRMWARE_INCLUDE_CUPS),y)
+LIBS_INCLUDE_LIBICONV=y
+endif
 ifeq ($(CONFIG_FIRMWARE_INCLUDE_FIREFLY),y)
 LIBS_BUILD_SHARED=y
 LIBS_INCLUDE_LIBICONV=y
@@ -242,4 +245,3 @@ clean: $(patsubst %,%_clean,$(dir_y) $(dir_n) $(dir_))
 	@echo "\033[37;41m CLEAN \033[0m\033[37;44m   $(@:_clean=)   \033[0m"
 	$(MAKE) -C $(@:_clean=) clean
 	rm -f $(DESTDIR)/.installed_$(@:_clean=)
-

@@ -715,6 +715,8 @@ ej_dump(int eid, webs_t wp, int argc, char **argv)
 		snprintf(filename, sizeof(filename), "%s/%s", STORAGE_OVPNSVR_DIR, file+8);
 	else if (strncmp(file, "ovpncli.", 8)==0)
 		snprintf(filename, sizeof(filename), "%s/%s", STORAGE_OVPNCLI_DIR, file+8);
+	else if (strncmp(file, "cupscfg.", 8)==0)
+		snprintf(filename, sizeof(filename), "%s/%s", STORAGE_CUPS_DIR, file+8);
 	else if (strncmp(file, "dnsmasq.", 8)==0)
 		snprintf(filename, sizeof(filename), "%s/%s", STORAGE_DNSMASQ_DIR, file+8);
 	else if (strncmp(file, "scripts.", 8)==0)
@@ -895,7 +897,10 @@ validate_asp_apply(webs_t wp, int sid)
 		if (!strcmp(v->longname, "File")) {
 			const char *file_name = v->name+8;
 			
-			if (!strncmp(v->name, "dnsmasq.", 8)) {
+			if (!strncmp(v->name, "cupscfg.", 8)) {
+				if (write_textarea_to_file(value, STORAGE_CUPS_DIR, file_name))
+					restart_needed_bits |= event_mask;
+			} else if (!strncmp(v->name, "dnsmasq.", 8)) {
 				if (write_textarea_to_file(value, STORAGE_DNSMASQ_DIR, file_name))
 					restart_needed_bits |= event_mask;
 			} else if (!strncmp(v->name, "scripts.", 8)) {
@@ -2494,6 +2499,11 @@ ej_firmware_caps_hook(int eid, webs_t wp, int argc, char **argv)
 #else
 	int found_srv_lprd = 0;
 #endif
+#if defined(SRV_CUPS)
+	int found_srv_cups = 1;
+#else
+	int found_srv_cups = 0;
+#endif
 #if defined(APP_SSHD)
 	int found_app_sshd = 1;
 #else
@@ -2749,6 +2759,7 @@ ej_firmware_caps_hook(int eid, webs_t wp, int argc, char **argv)
 		"function found_app_l2tp() { return %d;}\n"
 		"function found_srv_u2ec() { return %d;}\n"
 		"function found_srv_lprd() { return %d;}\n"
+		"function found_srv_cups() { return %d;}\n"
 		"function found_app_sshd() { return %d;}\n"
 		"function found_app_scutclient() { return %d;}\n"
 		"function found_app_ttyd() { return %d;}\n"
@@ -2782,6 +2793,7 @@ ej_firmware_caps_hook(int eid, webs_t wp, int argc, char **argv)
 		found_app_l2tp,
 		found_srv_u2ec,
 		found_srv_lprd,
+		found_srv_cups,
 		found_app_sshd,
 		found_app_scutclient,
 		found_app_ttyd,
@@ -4542,4 +4554,3 @@ struct ej_handler ej_handlers[] =
 	{ "openvpn_cli_cert_hook", openvpn_cli_cert_hook},
 	{ NULL, NULL }
 };
-
